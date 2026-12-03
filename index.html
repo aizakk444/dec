@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#76564f; --muted:#a47d75; --pink:#d99ca6; --paper:#fff5e8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:38px 18px 60px;
+  display:flex; justify-content:center; align-items:flex-start;
+  color:var(--ink); overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%,#f5dce0 0,transparent 34%),
+    radial-gradient(ellipse at 85% 80%,#e9c5c0 0,transparent 35%),
+    #cdb5a7;
+  font-family:'Patrick Hand',cursive;
+}
+.scene{width:min(1120px,100%);position:relative;padding:28px 0 20px}
+.paper{
+  position:relative; z-index:2; width:100%; min-height:920px;
+  padding:62px clamp(24px,7vw,90px) 48px;
+  background:
+    radial-gradient(circle at 20% 30%,#b48d7020 0 1px,transparent 1.5px),
+    radial-gradient(circle at 80% 70%,#b48d7018 0 1px,transparent 1.5px),
+    linear-gradient(135deg,#fff8ed,#f7e9d8);
+  background-size:13px 13px,17px 17px,auto;
+  border:1px solid #e4cdbb;
+  box-shadow:0 18px 55px #62483c35, inset 0 0 45px #d9bda52b;
+  clip-path:polygon(1% 1%,99% 0,100% 2%,99.5% 98%,98% 99.5%,2% 100%,.5% 98%,0 2%);
+}
+.paper:before{
+  content:"";position:absolute;inset:13px;border:1px solid #d9bba7;
+  pointer-events:none;opacity:.7;
+}
+.topline{text-align:center;letter-spacing:4px;font-size:15px;color:#b38b80;position:relative}
+.date-row{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:28px 0 26px;font-family:'Caveat';font-size:23px}
+.date-row input{font:inherit;color:var(--muted);border:1px solid #d9b7a9;border-radius:10px;padding:7px 10px;background:#fff8ef}
+.salutation{font:600 clamp(36px,5.5vw,58px)/1.1 'Caveat',cursive;color:#895f5c;margin:8px 0 20px}
+.salutation:after{content:"";display:block;width:260px;max-width:70%;height:1px;background:#d5a9a1;margin-top:13px}
+.letter{
+  min-height:490px;color:#71564d;
+  font:400 25px/40px 'Caveat',cursive;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#dfc9b7 40px);
+  white-space:pre-line;
+}
+.closing{margin-top:18px;text-align:right;font:400 28px/1.3 'Caveat',cursive;color:#956d67}
+.signature{display:block;width:min(260px,70%);margin:6px 0 0 auto;text-align:right;border:0;border-bottom:1px dashed #c9a99b;background:transparent;outline:0;color:#895f5c;font:500 28px 'Caveat',cursive;padding:4px}
+.decor{position:absolute;z-index:3;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 5px #76564f22)}
+.bow{font-size:90px;top:-8px;left:-25px;transform:rotate(-18deg);animation:sway 5s ease-in-out infinite}
+.rose{font-size:72px;right:-23px;bottom:140px;animation:float 5s ease-in-out infinite}
+.envelope{font-size:70px;left:-30px;top:43%;transform:rotate(-18deg);animation:float 6s ease-in-out infinite}
+.teddy{font-size:76px;left:0;bottom:5px;animation:float 5s ease-in-out infinite 1s}
+.heartgem{font-size:66px;right:-22px;top:18%;animation:pulse 2.4s ease-in-out infinite}
+.sticker-note{position:absolute;z-index:4;right:-18px;bottom:5px;background:#f1d5d0;padding:12px 19px;transform:rotate(8deg);font:600 25px 'Caveat';box-shadow:2px 5px 12px #76564f20}
+.music-button{
+  position:fixed;z-index:10;right:18px;bottom:18px;
+  border:1px solid #c88991;background:linear-gradient(#e9b7bb,#d99da5);color:#fffaf4;
+  border-radius:999px;width:48px;height:48px;padding:0;
+  box-shadow:0 4px 12px #76564f35;cursor:pointer;font-size:20px
+}
+.music-button:hover{transform:translateY(-2px)}
+.floaty{position:absolute;z-index:4;pointer-events:none;animation:float 4s ease-in-out infinite}
+.h1{top:20%;left:5%;font-size:26px}.h2{top:7%;right:15%;font-size:22px;animation-delay:1s}
+.h3{bottom:25%;right:4%;font-size:30px;animation-delay:2s}.h4{top:60%;left:2%;font-size:20px;animation-delay:.7s}
+.spark{position:absolute;z-index:1;color:#fff1f1;text-shadow:0 0 10px #fff;font-size:25px;animation:twinkle 2s ease-in-out infinite alternate}
+.s1{left:3%;top:25%}.s2{right:4%;top:45%;animation-delay:.8s}.s3{left:10%;bottom:8%;animation-delay:1.2s}
+@keyframes float{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -13px;rotate:5deg}}
+@keyframes sway{0%,100%{rotate:-18deg}50%{rotate:-8deg}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.13}}
+@keyframes twinkle{from{opacity:.35;scale:.8}to{opacity:1;scale:1.2}}
+@media(max-width:650px){
+  body{padding:12px 9px 35px}.scene{padding:15px 0}
+  .paper{min-height:850px;padding:42px 23px 35px}
+  .topline{font-size:11px;letter-spacing:2px}
+  .date-row{font-size:19px;margin:23px 0}
+  .date-row input{max-width:155px;font-size:17px}
+  .letter{font-size:22px;line-height:36px;min-height:500px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#dfc9b7 36px)}
+  .decor{scale:.7}.bow{left:-27px;top:-10px}.heartgem{right:-27px}.envelope{left:-34px}
+  .rose{right:-30px}.teddy{left:-20px}.sticker-note{right:-12px;font-size:19px}
+}
+@media print{
+  body{background:white;padding:0}.scene{width:100%;padding:0}.paper{box-shadow:none;clip-path:none}
+  .decor,.floaty,.spark{display:none!important}
+}
+</style>
+</head>
+<body>
+<audio id="backgroundMusic" loop autoplay>
+  <source src="Rex%20Orange%20County%20-%20Goodbye%20To%20Love%20-%20(Snippet)%20-%20(Unreleased%20Cover).mp3" type="audio/mpeg">
+</audio>
+<button class="music-button" id="musicButton" type="button" aria-label="Pause background music" title="Pause background music">♫</button>
+<div class="scene">
+  <div class="paper">
+    <div class="topline">✧ WRITTEN WITH LOVE · KEPT WITH CARE ✧</div>
+<div class="date-row">
+    <span>Date:</span>
+    <span class="fixed-date">December 02, 2026</span>
+</div>    <div class="salutation">Dear my Chicken Nuggets, ♡</div>
+    <div class="letter">Before I start my message and say "Hi, Jane," I just want to say na I miss the old us. Yung tawanan, yung bonding with friends. Nakaka-miss lang yung before. Kung puwede lang talaga bumalik, sarap balikan nung mga time na happy-happy lang. Stress man sa iba't ibang bagay, pero pag nag-sama-sama at nakapag-usap na, lahat ng yun, baliwala.
+
+Sorry ha, kasi nung time na pinatigil mo ako manligaw, never na akong nag-show up sa circle of friends natin. Ayaw ko lang din kasi talaga na maging uncomfortable tayo kapag magkasama, especially sa harap nila.
+
+So, hello, Jane! Ang tagal na nung last message or gawa ko ng letter sa'yo. And I don't know nga kung na-read mo na yung last reply ko sa long message mo sa'kin, kasi one year na rin ang nakalipas simula nung pinatigil mo ako manligaw. Pero baka hindi mo pa na-read kasi hindi ka naman nag-reply or nag-message man lang sa'kin. Pero siguro, baka iniisip mo pa rin na kapag nag-approach ka na naman, magiging mixed signals na naman siya for me dahil ayaw mo akong mag-assume. Ayaw mo magbigay ng motibo or maling motibo.
+
+Just a special day lang din siguro kaya napasulat ako ngayon, December 2, pero hindi natapos ng 2 kaya hinabol ng December 3. Alam mo naman na kung anong meron sa araw na 'yan. No need to mention na rin siguro. And baka humaba pa, I just want a short message lang sana, pero ang daming words na gusto kong sabihin. Pero summary ko na lang for you.
+
+Anyways, share ko lang. Nakita pala kita last September, birthday ni Ate Mhean yata yun. Naglalakad kayo ng pinsan mo, parang galing Phase 1. Gusto ko sana mag-stop to check if ikaw yun, pero inisip ko muna lahat ng actions ko kaya nag-direct na lang ako sa pupuntahan ko. Nakaka-sad lang kasi lagi akong dumadaan dun, lagi akong nagwi-wish na makita kita dun kasi taga-dun ka lang din malapit, kaya baka mapadaan ka. Pero nung nasaktuhan na nakita kita, parang ang hirap mong lapitan. Ewan ko ba, pero yun, share ko lang naman.
+
+Last na 'to, promise. Ang haba na eh hahaha.
+
+Jane, bakit ang hirap mong i-unlove? Bakit hindi ko kayang palitan or kalimutan ka? Dahil ba sa tagal na kitang crush or what? Ni hindi ko kayang makipag-usap sa ibang babae. Ayaw ko namang itali yung sarili ko sa'yo, and nag-explore naman ako ng mga new things. Naka-focus na rin ako sa maraming bagay, lalo na sa sarili ko. Pero kapag nababanggit lang talaga yung name mo, parang bumabalik yung pain.
+
+I'm not expecting na mabibigyan pa ako ng chance kasi ang dami ko nang beses na inisip yung possibility, sobrang labo. Lalo na parang nasa taas ka na at ako nasa baba. Ang hirap mo nang abutin. Hindi ko na kayang maabot yung taas na meron ka.
+
+So yun lang naman. Medyo random message, magulo, at walang direction, but I hope you get my point here.
+
+I miss you, Jane, and I'm sorry again I failed you before.</div>
+    <div class="closing">With all my heart, ♡
+      <input class="signature" id="signature" placeholder="Isaac John">
+    </div>
+  </div>
+
+  <div class="decor bow">🎀</div>
+  <div class="decor heartgem">💗</div>
+  <div class="decor envelope">💌</div>
+  <div class="decor rose">🌹</div>
+  <div class="decor teddy">🧸</div>
+  <div class="floaty h1">💕</div>
+  <div class="floaty h2">💞</div>
+  <div class="floaty h3">♡</div>
+  <div class="floaty h4">💘</div>
+  <div class="spark s1">✧</div><div class="spark s2">✦</div><div class="spark s3">✧</div>
+  <div class="sticker-note">♡ ♡ ♡</div>
+</div>
+
+<script>
+const music = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicButton');
+
+function updateMusicButton(){
+  const paused = music.paused;
+  musicButton.textContent = paused ? '▶' : '♫';
+  musicButton.setAttribute('aria-label', paused ? 'Play background music' : 'Pause background music');
+  musicButton.title = paused ? 'Play background music' : 'Pause background music';
+}
+
+musicButton.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+    } catch (error) {
+      console.warn('Background music could not be played:', error);
+    }
+  } else {
+    music.pause();
+  }
+  updateMusicButton();
+});
+
+music.addEventListener('play', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+
+music.play().catch(() => {
+  const startMusic = () => {
+    music.play().finally(updateMusicButton);
+    document.removeEventListener('pointerdown', startMusic);
+  };
+  document.addEventListener('pointerdown', startMusic);
+});
+
+updateMusicButton();
+</script>
+</body>
+</html>
